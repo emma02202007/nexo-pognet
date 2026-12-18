@@ -1,0 +1,36 @@
+#include <Servo.h>
+Servo fondServo;   // pin 9
+Servo coteServo;  // pin 8
+
+void setup() {
+  fondServo.attach(9);
+  coteServo.attach(8);
+}
+
+void loop() {
+
+  for (int fois = 0; fois < 2; fois++) {
+    for (int angle = 0; angle <= 180; angle++) {
+      coteServo.write(angle);
+      delay(10);
+    }
+    for (int angle = 180; angle >= 0; angle--) {
+      coteServo.write(angle);
+      delay(10);
+    }
+  }
+
+  for (int fois = 0; fois < 2; fois++) {
+    for (int angle = 0; angle <= 180; angle++) {
+      fondServo.write(angle);
+      delay(10);
+    }
+    for (int angle = 180; angle >= 0; angle--) {
+      fondServo.write(angle);
+      delay(10);
+    }
+  }
+  fondServo.write(90);
+
+
+}
